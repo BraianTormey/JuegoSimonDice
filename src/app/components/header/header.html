@@ -1,0 +1,21 @@
+<header class="header">
+  <div class="header-container">
+    <div class="logo">
+      <img src="/logo.png" alt="Simon Pro" class="logo-image">
+    </div>
+    
+    <nav class="navigation">
+      <a routerLink="/" 
+         routerLinkActive="active" 
+         [routerLinkActiveOptions]="{exact: true}"
+         class="nav-link">
+        Inicio
+      </a>
+      <a routerLink="/classic" 
+         routerLinkActive="active" 
+         class="nav-link">
+        Modo Clásico
+      </a>
+    </nav>
+  </div>
+</header>

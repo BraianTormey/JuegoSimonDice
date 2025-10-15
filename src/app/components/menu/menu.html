@@ -1,0 +1,38 @@
+<div class="menu-container">
+  <div class="menu-content">
+    <div class="menu-header">
+      <h1 class="menu-title">🎮 Elige un modo de juego</h1>
+      <p class="menu-subtitle">Selecciona tu desafío favorito y demuestra tu memoria</p>
+    </div>
+    
+    <div class="game-modes">
+      <div 
+        *ngFor="let mode of gameModes" 
+        class="mode-card"
+        [class.available]="mode.available"
+        [class.unavailable]="!mode.available">
+        
+        <div class="card-header">
+          <span class="mode-icon">{{ mode.icon }}</span>
+          <h3 class="mode-title">{{ mode.title }}</h3>
+        </div>
+        
+        <p class="mode-description">{{ mode.description }}</p>
+        
+        <div class="card-footer">
+          <button 
+            *ngIf="mode.available" 
+            [routerLink]="mode.route"
+            class="play-button">
+            Jugar
+          </button>
+          <div 
+            *ngIf="!mode.available" 
+            class="coming-soon">
+            Disponible próximamente
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
